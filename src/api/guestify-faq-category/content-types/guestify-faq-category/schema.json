@@ -1,0 +1,46 @@
+{
+  "kind": "collectionType",
+  "collectionName": "guestify_faq_categories",
+  "info": {
+    "singularName": "guestify-faq-category",
+    "pluralName": "guestify-faq-categories",
+    "displayName": "Guestify FAQ Category",
+    "description": "A Guestify (hűségkártya-admin) tudásbázis kategóriái. Külön típus a ReservOurs FAQ Category-tól, mert a ReservOurs backendje szűrés nélkül olvassa a sajátját."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name"
+    },
+    "description": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "faq_items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::guestify-faq-item.guestify-faq-item",
+      "mappedBy": "category"
+    }
+  }
+}
